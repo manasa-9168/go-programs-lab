@@ -1,0 +1,66 @@
+SET 1-a GCD AND LCM
+package main
+import "fmt"
+// Function to find GCD
+func gcd(a, b int) int {
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}
+// Function to find LCM
+func lcm(a, b int) int {
+	return (a * b) / gcd(a, b)
+}
+func main() {
+	var num1, num2 int
+fmt.Print("Enter two numbers: ")
+	fmt.Scan(&num1, &num2)
+fmt.Println("GCD:", gcd(num1, num2))
+	fmt.Println("LCM:", lcm(num1, num2))
+}
+
+
+
+Set 2b- duplicate
+
+package main
+
+import "fmt"
+
+func main() {
+	arr := []string{"apple", "banana", "apple", "mango", "banana"}
+
+	seen := make(map[string]bool)
+	result := []string{}
+
+	for _, v := range arr {
+		if !seen[v] {
+			seen[v] = true
+			result = append(result, v)
+		}
+	}
+
+	fmt.Println("Original:", arr)
+	fmt.Println("Without duplicates:", result)
+}
+
+
+FLOYD'S TRIANGLE                                    
+
+package main
+import "fmt"
+func main() {
+    var n int
+    fmt.Print("Enter the number of rows: ")
+    fmt.Scan(&n)
+
+    num := 1
+    for i := 1; i <= n; i++ {
+        for j := 1; j <= i; j++ {
+            fmt.Printf("%d ", num)
+            num++
+        }
+        fmt.Println()
+    }
+}
